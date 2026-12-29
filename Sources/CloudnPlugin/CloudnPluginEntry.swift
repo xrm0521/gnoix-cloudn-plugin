@@ -63,7 +63,7 @@ public final class CloudnModule: GnoixModule {
 /// iPhone 13 屏幕 390×844pt；Gnoix 底栏胶囊高约 62pt、距底约 21pt，
 /// 顶边距屏幕底约 83pt。但 padding 似乎叠加了宿主 safe area：
 /// v1.4.3 的 96 与 v1.4.4 的 88 真机截图几乎无区别、都悬空太高，
-/// v1.4.5 再降到 64，贴着 Gnoix 底栏上方一点点。
+/// v1.4.5 降到 54（88-34 safe area），标签栏底边距屏底约 88，贴着 Gnoix 底栏上方一点点。
 struct CloudnRootContainer: View {
     @State private var model = AppModel.shared
 
@@ -73,7 +73,7 @@ struct CloudnRootContainer: View {
             .preferredColorScheme(model.settings.appearance.colorScheme)
             .tint(model.settings.accentColor)
             .environment(\.accentTint, model.settings.accentUIColor)
-            .padding(.bottom, 64)
+            .padding(.bottom, 54)
             .background(Color.paper)
     }
 }
