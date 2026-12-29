@@ -1,0 +1,1 @@
+{"apiVersion":1,"author":"Tentacion","binaryPath":"CloudnPlugin.framework/CloudnPlugin","details":"Cloudn Gnoix 插件版：网盘分享、短视频、GitHub、磁力链接解析预览与高速下载。源码来自开源项目 mengangs/Cloudn (AGPL-3.0)，本插件同为 AGPL-3.0。","entryClass":"CloudnPluginEntry","id":"cloudn","minIOSVersion":"17.0","name":"Cloudn","version":"1.4.2"}
