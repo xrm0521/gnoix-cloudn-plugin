@@ -60,8 +60,9 @@ public final class CloudnModule: GnoixModule {
 /// 底部用 padding 把整个界面（含 Cloudn 自己的 TabView 标签栏）抬到
 /// Gnoix 宿主底栏上方：safeAreaInset 挪不动 UITabBar，只会在上面盖一层
 /// 空白把标签栏和输入框下半截挡住（v1.4.2 真机截图即此问题）。
-/// 宿主底栏是悬浮胶囊，高约 58pt、距底约 22pt，顶边距底约 81pt，
-/// v1.4.3 真机截图显示 96 抬太高（标签栏离宿主底栏很远），v1.4.4 改 72。
+/// iPhone 13 屏幕 390×844pt；Gnoix 底栏胶囊高约 62pt、距底约 21pt，
+/// 顶边距屏幕底约 83pt。padding 88 = 83 + 5pt 间距，贴着不重叠。
+/// v1.4.3 的 96 抬太高，v1.4.4 按截图精确量测改 88。
 struct CloudnRootContainer: View {
     @State private var model = AppModel.shared
 
@@ -71,7 +72,7 @@ struct CloudnRootContainer: View {
             .preferredColorScheme(model.settings.appearance.colorScheme)
             .tint(model.settings.accentColor)
             .environment(\.accentTint, model.settings.accentUIColor)
-            .padding(.bottom, 72)
+            .padding(.bottom, 88)
             .background(Color.paper)
     }
 }
