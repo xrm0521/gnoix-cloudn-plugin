@@ -18,3 +18,5 @@
 ## 许可
 
 Cloudn 以 GNU AGPL-3.0 发布，本插件同为 AGPL-3.0。Cloudn 与 YunX 项目及其作者没有关联，部分协议实现参考了 YunX（AGPL-3.0）。
+
+v1.4.3: 底部标签栏抬到 Gnoix 宿主底栏上方，不重叠。
