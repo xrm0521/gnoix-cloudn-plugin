@@ -41,7 +41,7 @@ public final class CloudnModule: GnoixModule {
         title: "Cloudn",
         iconSystemName: "link.circle.fill",
         order: 150,
-        version: "1.4.2"
+        version: "1.4.3"
     )
     public static var capabilities: Set<GnoixCapability> = [.largeCache, .localNetwork]
 
@@ -56,8 +56,12 @@ public final class CloudnModule: GnoixModule {
     }
 }
 
-/// 复刻 CloudnApp 的 WindowGroup 装配（环境注入/主题/强调色），
-/// 底部留出安全区，Cloudn 自己的标签栏浮在 Gnoix 宿主底栏上方，不重叠。
+/// 复刻 CloudnApp 的 WindowGroup 装配（环境注入/主题/强调色）。
+/// 底部用 padding 把整个界面（含 Cloudn 自己的 TabView 标签栏）抬到
+/// Gnoix 宿主底栏上方：safeAreaInset 挪不动 UITabBar，只会在上面盖一层
+/// 空白把标签栏和输入框下半截挡住（v1.4.2 真机截图即此问题）。
+/// 宿主底栏是悬浮胶囊，高约 58pt、距底约 22pt，顶边距底约 81pt，
+/// padding 96 留约 15pt 间隙。
 struct CloudnRootContainer: View {
     @State private var model = AppModel.shared
 
@@ -67,8 +71,7 @@ struct CloudnRootContainer: View {
             .preferredColorScheme(model.settings.appearance.colorScheme)
             .tint(model.settings.accentColor)
             .environment(\.accentTint, model.settings.accentUIColor)
-            .safeAreaInset(edge: .bottom) {
-                Color.paper.frame(height: 72)
-            }
+            .padding(.bottom, 96)
+            .background(Color.paper)
     }
 }
