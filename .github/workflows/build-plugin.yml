@@ -1,0 +1,85 @@
+name: Build Cloudn plugin
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: build-cloudn-plugin
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode 16
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode_16.[0-9]*.app 2>/dev/null | tail -n 1)
+          if [ -z "$XCODE_APP" ]; then XCODE_APP=$(ls -d /Applications/Xcode_16.app 2>/dev/null | head -n 1); fi
+          if [ -n "$XCODE_APP" ]; then sudo xcode-select -s "$XCODE_APP"; fi
+          xcodebuild -version
+
+      - name: Clone Cloudn and Gnoix
+        run: |
+          git clone --depth 1 https://github.com/mengangs/Cloudn.git CloudnSrc
+          git clone --depth 1 https://github.com/oilycn/Gnoix.git Gnoix
+          python3 scripts/patch_cloudn.py CloudnSrc
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build framework (generic iOS device, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project CloudnPlugin.xcodeproj \
+            -scheme CloudnPlugin \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO \
+            build 2>&1 | tee /tmp/build.log
+
+      - name: Package .gnoixplugin
+        run: |
+          FW=DerivedData/Build/Products/Release-iphoneos/CloudnPlugin.framework
+          test -f "$FW/CloudnPlugin"
+          test -f "$FW/Info.plist"
+          lipo -info "$FW/CloudnPlugin"
+          ls -la "$FW"
+          rm -rf stage cloudn.gnoixplugin
+          mkdir stage
+          cp -R "$FW" stage/
+          cp manifest.json stage/manifest.json
+          cat stage/manifest.json
+          (cd stage && zip -q -r -y ../cloudn.gnoixplugin .)
+          unzip -l cloudn.gnoixplugin | head -n 30
+          ls -lh cloudn.gnoixplugin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloudn.gnoixplugin
+          path: cloudn.gnoixplugin
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.4.2 cloudn.gnoixplugin --repo "$GITHUB_REPOSITORY" --title "Cloudn Gnoix plugin v1.4.2" || gh release upload v1.4.2 cloudn.gnoixplugin --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Publish build log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tail -n 400 /tmp/build.log > build-log-tail.txt || echo "no build log" > build-log-tail.txt
+          gh release create build-logs build-log-tail.txt --repo "$GITHUB_REPOSITORY" --title "Build logs" || gh release upload build-logs build-log-tail.txt --repo "$GITHUB_REPOSITORY" --clobber
