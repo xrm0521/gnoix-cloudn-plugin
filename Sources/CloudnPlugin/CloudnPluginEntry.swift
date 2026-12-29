@@ -41,7 +41,7 @@ public final class CloudnModule: GnoixModule {
         title: "Cloudn",
         iconSystemName: "link.circle.fill",
         order: 150,
-        version: "1.4.8"
+        version: "1.4.9"
     )
     public static var capabilities: Set<GnoixCapability> = [.largeCache, .localNetwork]
 
@@ -58,7 +58,7 @@ public final class CloudnModule: GnoixModule {
 
 /// 复刻 CloudnApp 的 WindowGroup 装配（环境注入/主题/强调色）。
 /// 保留 CloudN 自己的底部 TabView；Gnoix 的浮动底栏会盖住 0 padding 的 CloudN 标签栏，
-/// 少量底部 padding（5pt）把 CloudN 标签栏抬到 Gnoix 底栏上方并只留很小间距。
+/// 少量底部 padding（6pt）把 CloudN 标签栏抬到 Gnoix 底栏上方并只留很小间距。
 struct CloudnRootContainer: View {
     @State private var model = AppModel.shared
 
@@ -68,7 +68,7 @@ struct CloudnRootContainer: View {
             .preferredColorScheme(model.settings.appearance.colorScheme)
             .tint(model.settings.accentColor)
             .environment(\.accentTint, model.settings.accentUIColor)
-            .padding(.bottom, 5)
+            .padding(.bottom, 6)
             .background(Color.paper)
     }
 }
