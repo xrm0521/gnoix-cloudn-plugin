@@ -66,6 +66,7 @@ jobs:
           ls -lh cloudn.gnoixplugin
 
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: cloudn.gnoixplugin
           path: cloudn.gnoixplugin
