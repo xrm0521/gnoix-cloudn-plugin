@@ -1,0 +1,20 @@
+name: Cancel queued Cloudn builds
+
+on:
+  push:
+    paths:
+      - .github/workflows/cancel-queued.yml
+
+permissions:
+  actions: write
+
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cancel queued v1.5.0 runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST repos/${GITHUB_REPOSITORY}/actions/runs/52643557790/cancel || true
+          gh api -X POST repos/${GITHUB_REPOSITORY}/actions/runs/52643588123/cancel || true
