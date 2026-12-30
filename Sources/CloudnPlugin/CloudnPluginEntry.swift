@@ -41,7 +41,7 @@ public final class CloudnModule: GnoixModule {
         title: "Cloudn",
         iconSystemName: "link.circle.fill",
         order: 150,
-        version: "1.5.0"
+        version: "1.5.1"
     )
     public static var capabilities: Set<GnoixCapability> = [.largeCache, .localNetwork]
 
@@ -59,7 +59,7 @@ public final class CloudnModule: GnoixModule {
 /// 复刻 CloudnApp 的 WindowGroup 装配（环境注入/主题/强调色）。
 /// 保留 CloudN 自己的底部 TabView；Gnoix 的浮动底栏会盖住 0 padding 的 CloudN 标签栏，
 /// 6pt bottom padding 会触发嵌套 TabView 的额外安全区，实际仍留约 26pt；
-/// 再用 offset 往下补 23pt，让标签栏只留约 3pt 缝，避免 padding 安全区跳变。
+/// 实测 offset 23 会多下移约 17pt 导致重叠，offset 14 预计把缝隙收窄到约 3pt。
 struct CloudnRootContainer: View {
     @State private var model = AppModel.shared
 
@@ -70,7 +70,7 @@ struct CloudnRootContainer: View {
             .tint(model.settings.accentColor)
             .environment(\.accentTint, model.settings.accentUIColor)
             .padding(.bottom, 6)
-            .offset(y: 23)
+            .offset(y: 14)
             .background(Color.paper)
     }
 }
