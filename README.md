@@ -5,7 +5,7 @@
 ## 做法
 
 - CI 克隆 Cloudn 源码，`scripts/patch_cloudn.py` 做最小补丁（去掉 `@main`、图片改从插件 framework bundle 加载），界面源码与 CloudnKit 直接编进 `CloudnPlugin.framework`。
-- 入口 `CloudnPluginEntry.register()` 注册模块，根视图复刻 Cloudn 的装配（环境/主题/强调色），底部留 72pt 安全区，Cloudn 自己的标签栏浮在 Gnoix 宿主底栏上方，不重叠。
+- 入口 `CloudnPluginEntry.register()` 注册模块，根视图复刻 Cloudn 的装配（环境/主题/强调色），CloudN 自己的底部标签栏浮在 Gnoix 宿主底栏上方，不重叠。
 - 产物 `cloudn.gnoixplugin`（zip，根目录 `manifest.json` + `CloudnPlugin.framework/`），不要解压，Gnoix 设置 → 插件管理 → 从文件导入。需要 iOS 17+。
 
 ## 已知差异（插件形态限制）
@@ -22,3 +22,5 @@ Cloudn 以 GNU AGPL-3.0 发布，本插件同为 AGPL-3.0。Cloudn 与 YunX 项�
 v1.4.3: 底部标签栏抬到 Gnoix 宿主底栏上方，不重叠。
 
 v1.4.4: 底部贴着 Gnoix 宿主底栏上方一点点（88pt），不重叠也不悬空。
+
+v1.5.0: 6pt padding + offset 23pt，底部只留约 3pt 缝。
